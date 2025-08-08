@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>900</width>
+     <height>650</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap>background1.jpeg</pixmap>
+   </property>
+   <property name="scaledContents">
+    <bool>true</bool>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignCenter</set>
+   </property>
+  </widget>
+  <widget class="QWidget" name="widget" native="true">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>30</y>
+     <width>531</width>
+     <height>561</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">#widget{
+background-color: rgb(255, 255, 255);
+border: 2px solid black;
+border-radius: 15px;
+}</string>
+   </property>
+   <widget class="QLabel" name="label_2">
+    <property name="geometry">
+     <rect>
+      <x>60</x>
+      <y>35</y>
+      <width>401</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>20</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>Регистрация сотрудника</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_for_error">
+    <property name="geometry">
+     <rect>
+      <x>9</x>
+      <y>79</y>
+      <width>501</width>
+      <height>61</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">color: rgb(255, 0, 0)</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="lineEdit_login">
+    <property name="geometry">
+     <rect>
+      <x>173</x>
+      <y>149</y>
+      <width>181</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#lineEdit_login{
+border: 2px solid black;
+border-radius: 10px;
+}
+#lineEdit_login:hover{
+background-color: rgb(222, 222, 222);
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="placeholderText">
+     <string>Придумайте логин</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="lineEdit_password">
+    <property name="geometry">
+     <rect>
+      <x>58</x>
+      <y>206</y>
+      <width>201</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#lineEdit_password{
+border: 2px solid black;
+border-radius: 10px;
+}
+#lineEdit_password:hover{
+background-color: rgb(222, 222, 222);
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="placeholderText">
+     <string>Придумайте пароль</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="lineEdit_password_check">
+    <property name="geometry">
+     <rect>
+      <x>269</x>
+      <y>206</y>
+      <width>201</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#lineEdit_password_check{
+border: 2px solid black;
+border-radius: 10px;
+}
+#lineEdit_password_check:hover{
+background-color: rgb(222, 222, 222);
+}</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="placeholderText">
+     <string>Повторите пароль</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="lineEdit_firstname">
+    <property name="geometry">
+     <rect>
+      <x>73</x>
+      <y>264</y>
+      <width>181</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#lineEdit_firstname{
+border: 2px solid black;
+border-radius: 10px;
+}
+#lineEdit_firstname:hover{
+background-color: rgb(222, 222, 222);
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="placeholderText">
+     <string>Введите имя</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="lineEdit_lastname">
+    <property name="geometry">
+     <rect>
+      <x>274</x>
+      <y>264</y>
+      <width>181</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#lineEdit_lastname{
+border: 2px solid black;
+border-radius: 10px;
+}
+#lineEdit_lastname:hover{
+background-color: rgb(222, 222, 222);
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="placeholderText">
+     <string>Введите фамилию</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="lineEdit_number_phone">
+    <property name="geometry">
+     <rect>
+      <x>138</x>
+      <y>320</y>
+      <width>251</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#lineEdit_number_phone{
+border: 2px solid black;
+border-radius: 10px;
+}
+#lineEdit_number_phone:hover{
+background-color: rgb(222, 222, 222);
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="placeholderText">
+     <string>Введите номер телефона</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_signup">
+    <property name="geometry">
+     <rect>
+      <x>279</x>
+      <y>510</y>
+      <width>171</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#btn_signup{
+border: 2px solid black;
+border-radius: 10px;
+}
+#btn_signup:hover{
+background-color: rgb(206, 206, 206);
+}</string>
+    </property>
+    <property name="text">
+     <string>Зарегистрироваться</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_return">
+    <property name="geometry">
+     <rect>
+      <x>78</x>
+      <y>510</y>
+      <width>171</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#btn_return{
+border: 2px solid black;
+border-radius: 10px;
+}
+#btn_return:hover{
+background-color: rgb(206, 206, 206);
+}</string>
+    </property>
+    <property name="text">
+     <string>Назад</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="comboBox_type_document">
+    <property name="geometry">
+     <rect>
+      <x>21</x>
+      <y>379</y>
+      <width>221</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#comboBox_type_document{
+border: 2px solid black;
+border-radius: 10px;
+}
+#comboBox_type_document:hover{
+background-color: rgb(222, 222, 222);
+}</string>
+    </property>
+    <item>
+     <property name="text">
+      <string>Выберите тип документа</string>
+     </property>
+    </item>
+   </widget>
+   <widget class="QLineEdit" name="lineEdit_number_document">
+    <property name="geometry">
+     <rect>
+      <x>264</x>
+      <y>379</y>
+      <width>241</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#lineEdit_number_document{
+border: 2px solid black;
+border-radius: 10px;
+}
+#lineEdit_number_document:hover{
+background-color: rgb(222, 222, 222);
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="placeholderText">
+     <string>Введите номер документа</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="comboBox_staff_position">
+    <property name="geometry">
+     <rect>
+      <x>133</x>
+      <y>430</y>
+      <width>261</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#comboBox_staff_position{
+border: 2px solid black;
+border-radius: 10px;
+}
+#comboBox_staff_position:hover{
+background-color: rgb(222, 222, 222);
+}</string>
+    </property>
+    <item>
+     <property name="text">
+      <string>Выберите свою должность</string>
+     </property>
+    </item>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

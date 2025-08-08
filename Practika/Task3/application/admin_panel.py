@@ -1,0 +1,136 @@
+from PyQt5 import uic
+from PyQt5.QtWidgets import *
+from PyQt5.QtCore import *
+from PyQt5.QtGui import *
+import sys
+
+class WidgetAdmin_panel(QWidget):
+    def __init__(self):
+        super().__init__()
+        uic.loadUi("UI/Ui_admin/main_window_copy.ui", self)
+        self.setWindowTitle("Железные дороги")
+        
+        # Page 1
+        self.page1_stations_table = self.findChild(QTableView, "page1_tableWidget")
+        self.page1_btn_refresh = self.findChild(QPushButton, "pushButton")
+        self.page1_lineedit_station_city = self.findChild(QLineEdit, "page1_lineEdit")
+        self.page1_lineedit_station_region = self.findChild(QLineEdit, "page1_lineEdit_2")
+        self.page1_lineedit_station_country = self.findChild(QLineEdit, "page1_lineEdit_3")
+        self.page1_lineedit_station_name = self.findChild(QLineEdit, "page1_lineEdit_4")
+        self.page1_btn_station_add = self.findChild(QPushButton, "page1_pushButton_2")
+        self.page1_station_label_for_error = self.findChild(QLabel, "page1_label_5")
+        self.page1_combobox_station_delete = self.findChild(QComboBox, "page1_comboBox")
+        self.page1_btn_station_delete = self.findChild(QPushButton, "page1_pushButton")
+        self.page1_combobox_station_platform = self.findChild(QComboBox, "page1_comboBox_2")
+        self.page1_combobox_select_type_platform = self.findChild(QComboBox, "page1_comboBox_3")
+        self.page1_lineedit_number_platform = self.findChild(QLineEdit, "page1_lineEdit_6")
+        self.page1_lineedit_len_platform = self.findChild(QLineEdit, "page1_lineEdit_7")
+        self.page1_lineedit_name_new_type_platform = self.findChild(QLineEdit, "page1_lineEdit_5")
+        self.page1_btn_create_type_platform = self.findChild(QPushButton, "page1_pushButton_3")
+        self.page1_btn_create_new_platform = self.findChild(QPushButton, "page1_pushButton_4")
+        self.page1_platform_label_for_error = self.findChild(QLabel, "page1_label_11")
+
+        self.page1_btn_edit_table = self.findChild(QPushButton, "page1_pushButton_6")
+        self.page1_btn_edit_table_ready = self.findChild(QPushButton, "page1_pushButton_5")
+        self.page1_label_for_error = self.findChild(QLabel, "page1_label_for_error")
+        self.page1_stacked_widget = self.findChild(QStackedWidget, "page1_stackedWidget")
+
+        # Page 2
+        self.page2_table_routes = self.findChild(QTableWidget, "page2_tableWidget")
+        self.page2_table_stops_routes = self.findChild(QTableWidget, "page2_tableWidget_2")
+        self.page2_route_add_name = self.findChild(QLineEdit, "page2_lineEdit")
+        self.page2_route_add_start_station = self.findChild(QComboBox, "page2_comboBox")
+        self.page2_route_add_end_station = self.findChild(QComboBox, "page2_comboBox_2")
+        self.page2_route_add_distance = self.findChild(QLineEdit, "page2_lineEdit_2")
+        self.page2_btn_add_route = self.findChild(QPushButton, "page2_pushButton_2")
+        self.page2_route_edit_name = self.findChild(QLineEdit, "page2_lineEdit_3")
+        self.page2_route_edit_select = self.findChild(QComboBox, "page2_comboBox_3")
+        self.page2_btn_edit_name_route = self.findChild(QPushButton, "page2_pushButton_3")
+        self.page2_route_delete = self.findChild(QComboBox, "page2_comboBox_7")
+        self.page2_btn_delete_route = self.findChild(QPushButton, "page2_pushButton_7")
+        self.page2_add_stop_route_route = self.findChild(QComboBox, "page2_comboBox_12")
+        self.page2_add_stop_route_station = self.findChild(QComboBox, "page2_comboBox_18")
+        self.page2_add_stop_route_time_first = self.findChild(QDateTimeEdit, "page2_dateTimeEdit")
+        self.page2_add_stop_route_time_second = self.findChild(QDateTimeEdit, "page2_dateTimeEdit_2")
+        self.page2_delete_stop_route_route = self.findChild(QComboBox, "page2_comboBox_19")
+        self.page2_delete_stop_route_stopRoute = self.findChild(QComboBox, "page2_comboBox_20")
+        self.page2_btn_refresh = self.findChild(QPushButton, "page2_pushButton_21212")
+        self.page2_btn_add_stop_route = self.findChild(QPushButton, "page2_pushButton_8")
+        self.page2_btn_delete_stop_route = self.findChild(QPushButton, "page2_pushButton_9")
+
+        self.page2_stacked_widget = self.findChild(QStackedWidget, "page2_stackedWidget")
+        self.page2_btn_edit_tables = self.findChild(QPushButton, "page2_pushButton_4")
+        self.page2_btn_edit_tables_ready = self.findChild(QPushButton, "page2_pushButton_5")
+        self.page2_label_for_error = self.findChild(QLabel, "page2_label_43")
+
+        # Page 3
+        self.page3_table_trains = self.findChild(QTableWidget, "page3_tableWidget")
+        self.page3_btn_refresh = self.findChild(QPushButton, "page3_pushButton_6")
+        self.page3_select_sort = self.findChild(QComboBox, "page3_comboBox")
+        self.page3_edit_name_train_select_train = self.findChild(QComboBox, "page3_comboBox_2")
+        self.page3_edit_name_train_new_name = self.findChild(QLineEdit, "page3_lineEdit")
+        self.page3_btn_edit_name = self.findChild(QPushButton, "page3_pushButton_2")
+        self.page3_edit_train_route_select_train = self.findChild(QComboBox, "page3_comboBox_4")
+        self.page3_edit_train_route_select_route = self.findChild(QComboBox, "page3_comboBox_5")
+        self.page3_btn_edit_train_route = self.findChild(QPushButton, "page3_pushButton_4")
+        self.page3_edit_train_status_select_train = self.findChild(QComboBox, "page3_comboBox_6")
+        self.page3_edit_train_status_select_status = self.findChild(QComboBox, "page3_comboBox_7")
+        self.page3_btn_edit_train_status = self.findChild(QPushButton, "page3_pushButton_5")
+        self.page3_edit_train_count_wagons_select_train = self.findChild(QComboBox, "page3_comboBox_3")
+        self.page3_edit_train_count_wagons_new_count = self.findChild(QLineEdit, "page3_lineEdit_2")
+        self.page3_btn_edit_train_count_wagons = self.findChild(QPushButton, "page3_pushButton_3")
+        self.page3_delete_train_select_train = self.findChild(QComboBox, "page3_comboBox_8")
+        self.page3_btn_delete_train = self.findChild(QPushButton, "page3_pushButton_7")
+        self.page3_add_type_train_type = self.findChild(QLineEdit, "page3_lineEdit_6")
+        self.page3_add_btn_type_train = self.findChild(QPushButton, "page3_pushButton_9")
+        self.page3_add_new_train_number = self.findChild(QLineEdit, "page3_lineEdit_3")
+        self.page3_add_new_train_name = self.findChild(QLineEdit, "page3_lineEdit_4")
+        self.page3_add_new_train_type = self.findChild(QComboBox, "page3_comboBox_9")
+        self.page3_add_new_train_number_wagons = self.findChild(QLineEdit, "page3_lineEdit_5")
+        self.page3_add_new_train_select_route = self.findChild(QComboBox, "page3_comboBox_10")
+        self.page3_btn_add_new_train = self.findChild(QPushButton, "page3_pushButton_8")
+        self.page3_btn_select_img = self.findChild(QPushButton, "page3_pushButton_12")
+        self.page3_label_img = self.findChild(QLabel, "page3_label_45")
+
+        self.page3_stacked_widget = self.findChild(QStackedWidget, "page3_stackedWidget")
+        self.page3_btn_edit_tables = self.findChild(QPushButton, "page3_pushButton_10")
+        self.page3_btn_edit_tables_ready = self.findChild(QPushButton, "page3_pushButton_11")
+        self.page3_label_for_error = self.findChild(QLabel, "page3_label_44")
+
+        # Page 4
+        self.page4_table_tickets = self.findChild(QTableWidget, "page4_tableWidget")
+        self.page4_btn_refresh = self.findChild(QPushButton, "page4_pushButton_2")
+        self.page4_label_for_fio = self.findChild(QLabel, "page4_label_28")
+        self.page4_btn_delete_ticket = self.findChild(QPushButton, "page4_pushButton_3")
+        self.page4_edit_status_ticket = self.findChild(QComboBox, "page4_comboBox")
+        self.page4_btn_edit_status_ticket = self.findChild(QPushButton, "page4_pushButton_4")
+        self.page4_label_for_sum_price_tickets = self.findChild(QLabel, "label_45")
+
+        # Page 5
+        self.page5_table_staffs = self.findChild(QTableWidget, "page5_tableWidget")
+        self.page5_sort_select = self.findChild(QComboBox, "page5_comboBox")
+        self.page5_label_for_info = self.findChild(QLabel, "page5_label_33")
+        self.page5_label_verification = self.findChild(QLabel, "page5_label_34")
+        self.page5_btn_verification = self.findChild(QPushButton, "page5_pushButton_2")
+        self.page5_edit_staff_station = self.findChild(QComboBox, "page5_comboBox_2")
+        self.page5_btn_edit_staff_station = self.findChild(QPushButton, "page5_pushButton_3")
+        self.page5_edit_staff_position = self.findChild(QComboBox, "page5_comboBox_3")
+        self.page5_btn_edit_staff_position = self.findChild(QPushButton, "page5_pushButton_4")
+        self.page5_btn_refresh = self.findChild(QPushButton, "page5_pushButton_5")
+        self.page5_add_type_document = self.findChild(QLineEdit, "page5_lineEdit")
+        self.page5_btn_add_type_document = self.findChild(QPushButton, "page5_pushButton_6")
+        self.page5_add_staff_position = self.findChild(QLineEdit, "page5_lineEdit_2")
+        self.page5_btn_add_staff_position = self.findChild(QPushButton, "page5_pushButton_7")
+
+        # Page 6
+        self.page6_table_users = self.findChild(QTableWidget, "page6_tableWidget")
+        self.page6_label_for_info = self.findChild(QLabel, "page6_label_40")
+        self.page6_btn_delete_user = self.findChild(QPushButton, "page6_pushButton_2")
+        self.page6_btn_refresh = self.findChild(QPushButton, "page6_pushButton_3")
+
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    game = WidgetAdmin_panel()
+    game.show()
+    sys.exit(app.exec_())
